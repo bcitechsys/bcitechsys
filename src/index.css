@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* BciTechSys Premium Enterprise Design System */
+@layer base {
+  :root {
+    /* BciTechSys Brand Colors */
+    --bci-primary: 174 75% 7%;        /* #062925 */
+    --bci-secondary: 175 84% 14%;     /* #044A42 */
+    --bci-accent: 173 43% 40%;        /* #3A9188 */
+    --bci-soft: 172 59% 81%;          /* #B8E1DD */
+    
+    /* Semantic colors */
+    --background: 0 0% 100%;
+    --foreground: var(--bci-primary);
+    
+    --card: 0 0% 100%;
+    --card-foreground: var(--bci-primary);
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--bci-primary);
+    
+    --primary: var(--bci-primary);
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: var(--bci-soft);
+    --secondary-foreground: var(--bci-primary);
+    
+    --accent: var(--bci-accent);
+    --accent-foreground: 0 0% 100%;
+    
+    --muted: 172 30% 95%;
+    --muted-foreground: 174 20% 40%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 172 30% 90%;
+    --input: 172 30% 90%;
+    --ring: var(--bci-accent);
+    
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --info: 199 89% 48%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--bci-primary)), hsl(var(--bci-secondary)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--bci-accent)), hsl(var(--bci-soft)));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
+    
+    /* Shadows */
+    --shadow-enterprise: 0 4px 20px -2px hsl(var(--bci-primary) / 0.1);
+    --shadow-elegant: 0 8px 30px -8px hsl(var(--bci-primary) / 0.15);
+    --shadow-glow: 0 0 30px hsl(var(--bci-accent) / 0.3);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: var(--bci-primary);
+    --foreground: 0 0% 98%;
+    
+    --card: var(--bci-secondary);
+    --card-foreground: 0 0% 98%;
+    
+    --popover: var(--bci-secondary);
+    --popover-foreground: 0 0% 98%;
+    
+    --primary: var(--bci-accent);
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: var(--bci-secondary);
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: 172 30% 15%;
+    --muted-foreground: 172 20% 70%;
+    
+    --accent: var(--bci-accent);
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 172 30% 25%;
+    --input: 172 30% 25%;
+    --ring: var(--bci-accent);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+}
+
+@layer components {
+  /* Enterprise Button Variants */
+  .btn-enterprise {
+    @apply bg-gradient-to-r from-primary to-secondary text-primary-foreground
+           shadow-[var(--shadow-enterprise)] hover:shadow-[var(--shadow-elegant)]
+           transition-[var(--transition-smooth)] rounded-lg font-medium;
+  }
+  
+  .btn-accent {
+    @apply bg-accent text-accent-foreground hover:bg-accent/90
+           shadow-[var(--shadow-enterprise)] transition-[var(--transition-smooth)]
+           rounded-lg font-medium;
+  }
+  
+  .btn-glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20
+           text-white hover:bg-white/20 transition-[var(--transition-smooth)]
+           rounded-lg font-medium;
+  }
+  
+  /* Card Variants */
+  .card-enterprise {
+    @apply bg-card border border-border rounded-xl
+           shadow-[var(--shadow-enterprise)] transition-[var(--transition-smooth)]
+           hover:shadow-[var(--shadow-elegant)];
+  }
+  
+  .card-accent {
+    @apply bg-gradient-to-br from-accent/5 to-accent/10 border border-accent/20
+           rounded-xl shadow-[var(--shadow-enterprise)];
+  }
+  
+  /* Sidebar styles */
+  .sidebar-enterprise {
+    @apply bg-gradient-to-b from-primary to-secondary text-primary-foreground
+           border-r border-primary/20 shadow-[var(--shadow-elegant)];
+  }
+  
+  /* Animation utilities */
+  .animate-slide-in {
+    @apply animate-[slideIn_0.3s_ease-out];
+  }
+  
+  .animate-fade-in {
+    @apply animate-[fadeIn_0.3s_ease-out];
+  }
+  
+  .animate-scale-in {
+    @apply animate-[scaleIn_0.2s_ease-out];
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .bg-gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .bg-gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+  
+  .shadow-enterprise {
+    box-shadow: var(--shadow-enterprise);
+  }
+  
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+/* Animation keyframes */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
